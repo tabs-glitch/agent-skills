@@ -1,0 +1,17 @@
+# Copy to the root of your repository as ownership.yaml and describe your own systems.
+# owner: the single source of truth. mirrors: read-only copies, each with a refresh policy.
+# A mirror with a policy is legitimate. A copy that people edit is a second source of truth.
+entities:
+  customer:
+    owner: accounts-service
+    mirrors:
+      - system: web-app
+        policy: read-only, refreshed every 5 minutes, the owner wins on conflict
+  order:
+    owner: web-app
+capabilities:
+  send_email:
+    owner: notifications-service
+    note: other systems call its API and never hold the provider's credentials
+open_questions:
+  - Who owns the product catalogue?
