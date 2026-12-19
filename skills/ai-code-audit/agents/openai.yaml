@@ -1,0 +1,6 @@
+interface:
+  display_name: "AI Code Audit"
+  short_description: "Audit AI code and release truth"
+  default_prompt: "Use $ai-code-audit to audit this repo or diff for AI-generated code risks, destructive data-retirement scope, contract and migration drift, and release-proof debt; report evidence and a staged repair plan without applying fixes."
+policy:
+  allow_implicit_invocation: true
